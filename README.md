@@ -3,7 +3,7 @@
 Sistema de consola para gestionar pacientes, odontólogos, citas e historial clínico de un consultorio odontológico.
 
 Proyecto de **Lenguajes de Programación** — Universidad UCATEC
-Docente: Vargas Flores Jancarla · Entrega final: 11/12/2026
+Docente: Gosalvez Chura Damaris Ruth · Entrega final: 11/12/2026
 
 ## Integrantes
 
