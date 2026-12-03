@@ -1,0 +1,15 @@
+[
+  {
+    "id": 1,
+    "ci_paciente": "8765432",
+    "id_doctor": 2,
+    "id_cita": 1,
+    "fecha": "2026-12-10",
+    "pieza_dental": 36,
+    "diagnostico": "Caries profunda",
+    "tratamiento": "Endodoncia",
+    "costo": 350.0,
+    "pagado": false,
+    "observaciones": "Control en 7 días"
+  }
+]

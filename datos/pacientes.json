@@ -1,0 +1,24 @@
+[
+  {
+    "ci": "8765432",
+    "nombres": "Ana María",
+    "apellidos": "Pérez Rojas",
+    "edad": 25,
+    "sexo": "F",
+    "telefono": "71234567",
+    "alergias": "Penicilina",
+    "fecha_registro": "2026-12-02",
+    "activo": true
+  },
+  {
+    "ci": "6543210",
+    "nombres": "Luis",
+    "apellidos": "Mamani Quispe",
+    "edad": 41,
+    "sexo": "M",
+    "telefono": "60987654",
+    "alergias": "Ninguna",
+    "fecha_registro": "2026-12-02",
+    "activo": true
+  }
+]

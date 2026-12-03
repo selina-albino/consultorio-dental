@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "ci_paciente": "8765432",
+    "id_doctor": 2,
+    "fecha": "2026-12-10",
+    "hora": "14:30",
+    "motivo": "Dolor de muela",
+    "estado": "Atendida"
+  },
+  {
+    "id": 2,
+    "ci_paciente": "6543210",
+    "id_doctor": 1,
+    "fecha": "2026-12-11",
+    "hora": "09:00",
+    "motivo": "Control de brackets",
+    "estado": "Pendiente"
+  }
+]

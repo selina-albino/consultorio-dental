@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1,
+    "nombres": "Carlos",
+    "apellidos": "Vargas López",
+    "especialidad": "Ortodoncia",
+    "matricula": "MP-1234",
+    "telefono": "76543210",
+    "hora_inicio": 8,
+    "hora_fin": 16,
+    "activo": true
+  },
+  {
+    "id": 2,
+    "nombres": "Daniela",
+    "apellidos": "Flores Soria",
+    "especialidad": "Endodoncia",
+    "matricula": "MP-5678",
+    "telefono": "72223344",
+    "hora_inicio": 14,
+    "hora_fin": 20,
+    "activo": true
+  }
+]
