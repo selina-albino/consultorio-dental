@@ -1,6 +1,6 @@
 # Sistema de Gestión para Consultorio Odontológico
 
-Sistema de consola para gestionar pacientes, odontólogos, citas e historial clínico de un consultorio odontológico.
+Sistema con interfaz gráfica (Python + Tkinter) para gestionar pacientes, odontólogos, citas e historial clínico de un consultorio odontológico.
 
 Proyecto de **Lenguajes de Programación** — Universidad UCATEC
 Docente: Gosalvez Chura Damaris Ruth · Entrega final: 11/12/2026
@@ -15,10 +15,10 @@ Docente: Gosalvez Chura Damaris Ruth · Entrega final: 11/12/2026
 
 ## Módulos
 
-- **Menú principal:** se repite hasta elegir "Salir".
+- **Ventana principal:** un botón por módulo; cada uno abre su ventana.
 - **Pacientes:** registrar, listar, buscar por CI, editar, dar de baja.
 - **Doctores:** registrar odontólogos con especialidad y horario.
-- **Citas:** agendar, cancelar, marcar atendida, listar por día o doctor; sin cruces de horario.
+- **Citas:** agendar, cancelar, listar por fecha o paciente; sin cruces de horario.
 - **Historial clínico:** tratamientos por paciente (pieza dental, diagnóstico, costo).
 - **Reportes:** citas del día, ingresos, pacientes atendidos.
 
@@ -33,5 +33,15 @@ Docente: Gosalvez Chura Damaris Ruth · Entrega final: 11/12/2026
 consultorio-dental/
 ├── docs/       # documentación del proyecto
 ├── datos/      # archivos JSON (datos de ejemplo)
-└── src/        # código fuente (lenguaje por confirmar: Python o Java)
+└── src/        # código fuente en Python
 ```
+
+## Cómo ejecutar
+
+Requiere Python 3.8 o superior (Tkinter viene incluido en Windows). Desde la carpeta del proyecto:
+
+```bash
+python src/main.py
+```
+
+Cada módulo también se puede probar solo, por ejemplo `python src/citas.py`.
