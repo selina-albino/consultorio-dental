@@ -54,6 +54,11 @@ class GestorCitas:
     """Administra la lista de citas y el archivo JSON."""
 
     def __init__(self):
+        self.recargar()
+
+    def recargar(self):
+        """Vuelve a leer los JSON. Se llama antes de cada cambio para no pisar
+        lo que otra ventana (por ejemplo Historial) guardó mientras esta estaba abierta."""
         self.citas = []
         if ARCHIVO.exists():
             with open(ARCHIVO, encoding="utf-8") as f:
@@ -123,6 +128,7 @@ class GestorCitas:
     # ---------- Acciones ----------
 
     def agendar(self, ci, id_doctor, fecha, hora, motivo):
+        self.recargar()
         ci = ci.strip()
         if not self.pacientes.existe_activo(ci):
             raise ValueError("No existe un paciente activo con ese CI.")
@@ -141,6 +147,7 @@ class GestorCitas:
         return cita
 
     def cancelar(self, id_cita):
+        self.recargar()
         c = self.buscar(id_cita)
         if c is None:
             raise ValueError("No existe esa cita.")
@@ -151,6 +158,7 @@ class GestorCitas:
 
     def marcar_atendida(self, id_cita):
         """Lo usa Historial (Ariana) al registrar un tratamiento."""
+        self.recargar()
         c = self.buscar(id_cita)
         if c is None:
             raise ValueError("No existe esa cita.")
@@ -259,6 +267,7 @@ class VentanaCitas(tk.Toplevel):
 
     def mostrar(self, lista=None):
         if lista is None:
+            self.gestor.recargar()
             lista = self.gestor.citas
         if not self.ver_canceladas.get():
             lista = [c for c in lista if c.estado != "Cancelada"]
@@ -271,6 +280,7 @@ class VentanaCitas(tk.Toplevel):
         self.etiqueta_total.config(text=f"Citas: {len(lista)}   Pendientes: {pendientes}")
 
     def filtrar_fecha(self):
+        self.gestor.recargar()
         fecha = self.entrada_filtro.get().strip() or date.today().isoformat()
         try:
             date.fromisoformat(fecha)
@@ -280,6 +290,7 @@ class VentanaCitas(tk.Toplevel):
         self.mostrar([c for c in self.gestor.citas if c.fecha == fecha])
 
     def filtrar_paciente(self):
+        self.gestor.recargar()
         ci = self.entrada_ci.get().strip()
         if not ci:
             messagebox.showwarning("Citas", "Escriba el CI del paciente en el formulario.", parent=self)
@@ -290,6 +301,7 @@ class VentanaCitas(tk.Toplevel):
 
     def buscar_paciente(self):
         ci = self.entrada_ci.get().strip()
+        self.gestor.recargar()
         p = self.gestor.pacientes.buscar(ci)
         if p is None:
             self.etiqueta_paciente.config(text="No se encontró ese CI.")
@@ -303,6 +315,7 @@ class VentanaCitas(tk.Toplevel):
         return self.doctores[indice]["id"] if indice >= 0 else None
 
     def cargar_horarios(self):
+        self.gestor.recargar()
         self.combo_hora.set("")
         id_doctor = self.id_doctor_elegido()
         fecha = self.entrada_fecha.get().strip()
