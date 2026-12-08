@@ -1,7 +1,6 @@
 """
-Módulo Pacientes — Ariana Aguilar Otalora
+Módulo Pacientes
 Registrar, listar, buscar por CI, editar y dar de baja pacientes.
-Los datos se guardan en datos/pacientes.json (ver docs/modelo-de-datos.md).
 """
 
 import json
@@ -13,6 +12,7 @@ from pathlib import Path
 import validaciones as v
 
 ARCHIVO = Path(__file__).resolve().parent.parent / "datos" / "pacientes.json"
+COLOR_TITULO = "#1F6F8B"   
 
 
 class Paciente:
@@ -32,7 +32,7 @@ class Paciente:
         self.validar()
 
     def validar(self):
-        """Usa las funciones de validaciones.py (Juan Ernesto)."""
+        """Usa las funciones de validaciones.py"""
         if not v.validar_ci(self.ci, []):
             raise ValueError("CI: solo dígitos, de 5 a 10.")
         if not v.validar_nombre(self.nombres):
@@ -104,7 +104,7 @@ class GestorPacientes:
 
 
 class VentanaPacientes(tk.Toplevel):
-    """Ventana del módulo. Hereda de tk.Toplevel (una ventana de Tkinter)."""
+    """Ventana del módulo"""
 
     CAMPOS = [("ci", "CI"), ("nombres", "Nombres"), ("apellidos", "Apellidos"),
               ("edad", "Edad"), ("sexo", "Sexo (M/F)"), ("telefono", "Teléfono"),
@@ -115,40 +115,80 @@ class VentanaPacientes(tk.Toplevel):
         self.title("Pacientes")
         self.gestor = GestorPacientes()
 
-        # Formulario: una etiqueta y una caja de texto por campo
+        tk.Label(self, text="Gestión de Pacientes", bg=COLOR_TITULO, fg="white",
+                 font=("Arial", 16, "bold"), pady=8).pack(fill="x")
+        cuerpo = tk.Frame(self, padx=10, pady=10)
+        cuerpo.pack(fill="both", expand=True)
+
+        self.crear_formulario(cuerpo)
+        self.crear_tabla(cuerpo)
+        self.mostrar()
+
+    # ---------- Construcción de la ventana ----------
+
+    def crear_formulario(self, cuerpo):
+        form = tk.LabelFrame(cuerpo, text="Datos del paciente", padx=10, pady=10)
+        form.pack(side="left", fill="y")
+
         self.entradas = {}
         for fila, (campo, texto) in enumerate(self.CAMPOS):
-            tk.Label(self, text=texto).grid(row=fila, column=0, sticky="w", padx=5, pady=3)
-            self.entradas[campo] = tk.Entry(self, width=25)
-            self.entradas[campo].grid(row=fila, column=1, padx=5)
+            tk.Label(form, text=texto + ":").grid(row=fila, column=0, sticky="w", pady=3)
+            self.entradas[campo] = tk.Entry(form, width=28)
+            self.entradas[campo].grid(row=fila, column=1, sticky="w")
 
-        # Botones
-        botones = [("Registrar", self.registrar), ("Editar", self.editar),
-                   ("Dar de baja", self.dar_de_baja), ("Buscar por CI", self.buscar),
-                   ("Ver todos", self.mostrar), ("Limpiar", self.limpiar)]
-        for fila, (texto, accion) in enumerate(botones, start=len(self.CAMPOS)):
-            tk.Button(self, text=texto, width=20, command=accion).grid(row=fila, column=0, columnspan=2, pady=2)
+        botones = tk.Frame(form, pady=10)
+        botones.grid(row=len(self.CAMPOS), column=0, columnspan=2)
+        acciones = [("Registrar", self.registrar), ("Editar", self.editar),
+                    ("Dar de baja", self.dar_de_baja), ("Limpiar", self.limpiar)]
+        for numero, (texto, accion) in enumerate(acciones):
+            tk.Button(botones, text=texto, width=12, command=accion) \
+                .grid(row=numero // 2, column=numero % 2, padx=3, pady=3)
 
-        # Tabla
+        tk.Label(form, text="Seleccione un paciente de la tabla\npara editarlo o darlo de baja.",
+                 fg="#555", justify="left").grid(row=len(self.CAMPOS) + 1, column=0, columnspan=2, sticky="w")
+
+    def crear_tabla(self, cuerpo):
+        derecha = tk.Frame(cuerpo, padx=10)
+        derecha.pack(side="left", fill="both", expand=True)
+
+        filtros = tk.Frame(derecha)
+        filtros.pack(fill="x", pady=(0, 5))
+        tk.Label(filtros, text="CI:").pack(side="left")
+        self.entrada_buscar = tk.Entry(filtros, width=12)
+        self.entrada_buscar.pack(side="left", padx=3)
+        tk.Button(filtros, text="Buscar", command=self.buscar).pack(side="left", padx=3)
+        tk.Button(filtros, text="Ver todos", command=self.mostrar).pack(side="left", padx=3)
+        self.ver_baja = tk.BooleanVar(value=False)
+        tk.Checkbutton(filtros, text="Mostrar dados de baja", variable=self.ver_baja,
+                       command=self.mostrar).pack(side="left", padx=3)
+
         columnas = self.CAMPOS + [("activo", "Activo")]
-        self.tabla = ttk.Treeview(self, columns=[c for c, t in columnas], show="headings", height=18)
+        self.tabla = ttk.Treeview(derecha, columns=[c for c, t in columnas], show="headings", height=16)
         for campo, texto in columnas:
             self.tabla.heading(campo, text=texto)
-            self.tabla.column(campo, width=95, anchor="center")
-        self.tabla.grid(row=0, column=2, rowspan=13, padx=10, pady=10)
+            self.tabla.column(campo, width=90, anchor="center")
+        self.tabla.pack(fill="both", expand=True)
         self.tabla.bind("<<TreeviewSelect>>", self.seleccionar)
 
-        self.mostrar()
+        self.etiqueta_total = tk.Label(derecha, text="", pady=5)
+        self.etiqueta_total.pack(anchor="e")
+
+    # ---------- Tabla ----------
 
     def leer_formulario(self):
         return {campo: self.entradas[campo].get() for campo, texto in self.CAMPOS}
 
     def mostrar(self, lista=None):
+        if lista is None:
+            lista = self.gestor.pacientes
+            if not self.ver_baja.get():
+                lista = [p for p in lista if p.activo]
         self.tabla.delete(*self.tabla.get_children())
-        for p in lista or self.gestor.pacientes:
-            estado = "Sí" if p.activo else "No (baja)"
-            self.tabla.insert("", "end", values=(p.ci, p.nombres, p.apellidos, p.edad,
-                                                 p.sexo, p.telefono, p.alergias, estado))
+        for p in lista:
+            self.tabla.insert("", "end", values=(p.ci, p.nombres, p.apellidos, p.edad, p.sexo,
+                                                 p.telefono, p.alergias, "Sí" if p.activo else "No"))
+        activos = sum(1 for p in lista if p.activo)
+        self.etiqueta_total.config(text=f"Pacientes: {len(lista)}   Activos: {activos}")
 
     def seleccionar(self, evento):
         """Al hacer clic en una fila, copia sus datos al formulario."""
@@ -158,6 +198,15 @@ class VentanaPacientes(tk.Toplevel):
             self.limpiar()
             for (campo, texto), valor in zip(self.CAMPOS, valores):
                 self.entradas[campo].insert(0, valor)
+
+    def buscar(self):
+        p = self.gestor.buscar(self.entrada_buscar.get())
+        if p:
+            self.mostrar([p])
+        else:
+            messagebox.showwarning("Buscar", "No se encontró ese CI.", parent=self)
+
+    # ---------- Acciones ----------
 
     def registrar(self):
         try:
@@ -185,13 +234,6 @@ class VentanaPacientes(tk.Toplevel):
             except ValueError as error:
                 messagebox.showerror("Error", str(error), parent=self)
 
-    def buscar(self):
-        p = self.gestor.buscar(self.entradas["ci"].get())
-        if p:
-            self.mostrar([p])
-        else:
-            messagebox.showwarning("Buscar", "No se encontró ese CI.", parent=self)
-
     def limpiar(self):
         for entrada in self.entradas.values():
             entrada.delete(0, "end")
@@ -201,7 +243,7 @@ def abrir_pacientes(padre=None):
     """Selina la llama desde main.py: abrir_pacientes(ventana_principal)."""
     if padre:
         return VentanaPacientes(padre)
-    raiz = tk.Tk()           # para probar este módulo solo: python pacientes.py
+    raiz = tk.Tk()          
     raiz.withdraw()
     VentanaPacientes(raiz).protocol("WM_DELETE_WINDOW", raiz.destroy)
     raiz.mainloop()
