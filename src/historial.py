@@ -4,21 +4,21 @@ Registrar tratamientos por paciente (pieza dental, diagnóstico, costo) y ver su
 Un tratamiento cuelga de una cita: al registrarlo, la cita pasa a "Atendida".
 """
 
-import json
 import tkinter as tk
 from tkinter import ttk, messagebox
 from datetime import date
 from pathlib import Path
 
 import validaciones as v
+from base import Entidad, GestorJSON
 from citas import GestorCitas
 
 ARCHIVO = Path(__file__).resolve().parent.parent / "datos" / "tratamientos.json"
 COLOR_TITULO = "#1F6F8B"  
 
 
-class Tratamiento:
-    """Un tratamiento del historial. Si algún dato es inválido, el objeto no se crea."""
+class Tratamiento(Entidad):
+    """Un tratamiento del historial. Hereda de Entidad. Si algún dato es inválido, el objeto no se crea."""
 
     def __init__(self, id, ci_paciente, id_doctor, id_cita, pieza_dental, diagnostico,
                  tratamiento, costo, pagado=False, observaciones="", fecha=None):
@@ -49,23 +49,18 @@ class Tratamiento:
         if not v.validar_costo(self.costo):
             raise ValueError("El costo debe ser un número mayor a 0.")
 
-    def to_dict(self):
-        return dict(vars(self))
+    # to_dict() se hereda de Entidad
 
 
-class HistorialClinico:
-    """Administra la lista de tratamientos y el archivo JSON."""
+class HistorialClinico(GestorJSON[Tratamiento]):
+    """Administra los tratamientos. Hereda de GestorJSON la lectura y el guardado del archivo."""
 
     def __init__(self):
-        self.tratamientos = []
-        if ARCHIVO.exists():
-            with open(ARCHIVO, encoding="utf-8") as f:
-                for datos in json.load(f):
-                    self.tratamientos.append(Tratamiento(**datos))
+        super().__init__(ARCHIVO, Tratamiento)
 
-    def guardar(self):
-        with open(ARCHIVO, "w", encoding="utf-8") as f:
-            json.dump([t.to_dict() for t in self.tratamientos], f, ensure_ascii=False, indent=2)
+    @property
+    def tratamientos(self):
+        return self.registros
 
     def de_paciente(self, ci):
         return [t for t in self.tratamientos if t.ci_paciente == ci]
@@ -76,7 +71,7 @@ class HistorialClinico:
         if cita is None or cita.ci_paciente != ci or cita.estado == "Cancelada":
             raise ValueError("Seleccione una cita válida del paciente.")
 
-        nuevo_id = max([t.id for t in self.tratamientos], default=0) + 1
+        nuevo_id = self.siguiente_id()
         nuevo = Tratamiento(nuevo_id, ci, cita.id_doctor, cita.id, pieza,
                             diagnostico, tratamiento, costo, pagado, observaciones)
         citas.marcar_atendida(cita.id)             # la cita pasa a "Atendida"
