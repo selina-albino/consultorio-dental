@@ -1,0 +1,542 @@
+[
+  {
+    "id": 1,
+    "ci_paciente": "6789012",
+    "id_doctor": 4,
+    "fecha": "2026-11-23",
+    "hora": "10:00",
+    "motivo": "Limpieza profunda",
+    "estado": "Atendida"
+  },
+  {
+    "id": 2,
+    "ci_paciente": "5432109",
+    "id_doctor": 1,
+    "fecha": "2026-11-23",
+    "hora": "14:30",
+    "motivo": "Evaluación de ortodoncia",
+    "estado": "Atendida"
+  },
+  {
+    "id": 3,
+    "ci_paciente": "9012345",
+    "id_doctor": 1,
+    "fecha": "2026-11-24",
+    "hora": "11:00",
+    "motivo": "Ajuste de ortodoncia",
+    "estado": "Atendida"
+  },
+  {
+    "id": 4,
+    "ci_paciente": "9876543",
+    "id_doctor": 2,
+    "fecha": "2026-11-24",
+    "hora": "16:30",
+    "motivo": "Dolor de muela",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 5,
+    "ci_paciente": "9876543",
+    "id_doctor": 4,
+    "fecha": "2026-11-25",
+    "hora": "11:30",
+    "motivo": "Sangrado de encías",
+    "estado": "Atendida"
+  },
+  {
+    "id": 6,
+    "ci_paciente": "5432109",
+    "id_doctor": 1,
+    "fecha": "2026-11-25",
+    "hora": "09:30",
+    "motivo": "Control de brackets",
+    "estado": "Atendida"
+  },
+  {
+    "id": 7,
+    "ci_paciente": "9012345",
+    "id_doctor": 2,
+    "fecha": "2026-11-26",
+    "hora": "14:30",
+    "motivo": "Endodoncia segunda sesión",
+    "estado": "Atendida"
+  },
+  {
+    "id": 8,
+    "ci_paciente": "6543210",
+    "id_doctor": 3,
+    "fecha": "2026-11-26",
+    "hora": "12:30",
+    "motivo": "Limpieza dental",
+    "estado": "Atendida"
+  },
+  {
+    "id": 9,
+    "ci_paciente": "6789012",
+    "id_doctor": 1,
+    "fecha": "2026-11-27",
+    "hora": "15:00",
+    "motivo": "Evaluación de ortodoncia",
+    "estado": "Atendida"
+  },
+  {
+    "id": 10,
+    "ci_paciente": "6543210",
+    "id_doctor": 4,
+    "fecha": "2026-11-27",
+    "hora": "12:30",
+    "motivo": "Sangrado de encías",
+    "estado": "Atendida"
+  },
+  {
+    "id": 11,
+    "ci_paciente": "7345120",
+    "id_doctor": 2,
+    "fecha": "2026-11-28",
+    "hora": "17:00",
+    "motivo": "Dolor de muela",
+    "estado": "Atendida"
+  },
+  {
+    "id": 12,
+    "ci_paciente": "6123987",
+    "id_doctor": 3,
+    "fecha": "2026-11-28",
+    "hora": "12:30",
+    "motivo": "Limpieza dental",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 13,
+    "ci_paciente": "9012345",
+    "id_doctor": 1,
+    "fecha": "2026-11-30",
+    "hora": "11:00",
+    "motivo": "Evaluación de ortodoncia",
+    "estado": "Atendida"
+  },
+  {
+    "id": 14,
+    "ci_paciente": "6123987",
+    "id_doctor": 4,
+    "fecha": "2026-11-30",
+    "hora": "10:30",
+    "motivo": "Sangrado de encías",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 15,
+    "ci_paciente": "9012345",
+    "id_doctor": 3,
+    "fecha": "2026-12-01",
+    "hora": "11:00",
+    "motivo": "Revisión general",
+    "estado": "Atendida"
+  },
+  {
+    "id": 16,
+    "ci_paciente": "5432109",
+    "id_doctor": 4,
+    "fecha": "2026-12-01",
+    "hora": "09:30",
+    "motivo": "Sangrado de encías",
+    "estado": "Atendida"
+  },
+  {
+    "id": 17,
+    "ci_paciente": "5678901",
+    "id_doctor": 4,
+    "fecha": "2026-12-02",
+    "hora": "12:30",
+    "motivo": "Limpieza profunda",
+    "estado": "Atendida"
+  },
+  {
+    "id": 18,
+    "ci_paciente": "7890123",
+    "id_doctor": 4,
+    "fecha": "2026-12-02",
+    "hora": "09:30",
+    "motivo": "Sangrado de encías",
+    "estado": "Atendida"
+  },
+  {
+    "id": 19,
+    "ci_paciente": "9012345",
+    "id_doctor": 4,
+    "fecha": "2026-12-03",
+    "hora": "09:00",
+    "motivo": "Sangrado de encías",
+    "estado": "Atendida"
+  },
+  {
+    "id": 20,
+    "ci_paciente": "7345120",
+    "id_doctor": 3,
+    "fecha": "2026-12-03",
+    "hora": "15:30",
+    "motivo": "Revisión general",
+    "estado": "Atendida"
+  },
+  {
+    "id": 21,
+    "ci_paciente": "8765432",
+    "id_doctor": 3,
+    "fecha": "2026-12-04",
+    "hora": "08:00",
+    "motivo": "Sensibilidad dental",
+    "estado": "Atendida"
+  },
+  {
+    "id": 22,
+    "ci_paciente": "6789012",
+    "id_doctor": 1,
+    "fecha": "2026-12-04",
+    "hora": "13:00",
+    "motivo": "Evaluación de ortodoncia",
+    "estado": "Atendida"
+  },
+  {
+    "id": 23,
+    "ci_paciente": "8901234",
+    "id_doctor": 4,
+    "fecha": "2026-12-05",
+    "hora": "09:30",
+    "motivo": "Sangrado de encías",
+    "estado": "Atendida"
+  },
+  {
+    "id": 24,
+    "ci_paciente": "9876543",
+    "id_doctor": 1,
+    "fecha": "2026-12-05",
+    "hora": "09:30",
+    "motivo": "Ajuste de ortodoncia",
+    "estado": "Atendida"
+  },
+  {
+    "id": 25,
+    "ci_paciente": "6123987",
+    "id_doctor": 4,
+    "fecha": "2026-12-07",
+    "hora": "09:00",
+    "motivo": "Limpieza profunda",
+    "estado": "Atendida"
+  },
+  {
+    "id": 26,
+    "ci_paciente": "5678901",
+    "id_doctor": 4,
+    "fecha": "2026-12-07",
+    "hora": "09:30",
+    "motivo": "Limpieza profunda",
+    "estado": "Atendida"
+  },
+  {
+    "id": 27,
+    "ci_paciente": "6789012",
+    "id_doctor": 4,
+    "fecha": "2026-12-08",
+    "hora": "10:30",
+    "motivo": "Limpieza profunda",
+    "estado": "Atendida"
+  },
+  {
+    "id": 28,
+    "ci_paciente": "9012345",
+    "id_doctor": 4,
+    "fecha": "2026-12-08",
+    "hora": "11:00",
+    "motivo": "Sangrado de encías",
+    "estado": "Atendida"
+  },
+  {
+    "id": 29,
+    "ci_paciente": "6123987",
+    "id_doctor": 3,
+    "fecha": "2026-12-09",
+    "hora": "10:00",
+    "motivo": "Sensibilidad dental",
+    "estado": "Atendida"
+  },
+  {
+    "id": 30,
+    "ci_paciente": "6543210",
+    "id_doctor": 3,
+    "fecha": "2026-12-09",
+    "hora": "08:30",
+    "motivo": "Limpieza dental",
+    "estado": "Atendida"
+  },
+  {
+    "id": 31,
+    "ci_paciente": "9012345",
+    "id_doctor": 4,
+    "fecha": "2026-12-10",
+    "hora": "09:30",
+    "motivo": "Sangrado de encías",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 32,
+    "ci_paciente": "8901234",
+    "id_doctor": 2,
+    "fecha": "2026-12-10",
+    "hora": "14:00",
+    "motivo": "Endodoncia segunda sesión",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 33,
+    "ci_paciente": "6543210",
+    "id_doctor": 3,
+    "fecha": "2026-12-10",
+    "hora": "11:00",
+    "motivo": "Sensibilidad dental",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 34,
+    "ci_paciente": "8901234",
+    "id_doctor": 1,
+    "fecha": "2026-12-11",
+    "hora": "15:00",
+    "motivo": "Control de brackets",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 35,
+    "ci_paciente": "8901234",
+    "id_doctor": 3,
+    "fecha": "2026-12-11",
+    "hora": "13:00",
+    "motivo": "Sensibilidad dental",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 36,
+    "ci_paciente": "6543210",
+    "id_doctor": 2,
+    "fecha": "2026-12-11",
+    "hora": "17:30",
+    "motivo": "Dolor de muela",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 37,
+    "ci_paciente": "9012345",
+    "id_doctor": 4,
+    "fecha": "2026-12-11",
+    "hora": "09:30",
+    "motivo": "Limpieza profunda",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 38,
+    "ci_paciente": "9876543",
+    "id_doctor": 3,
+    "fecha": "2026-12-11",
+    "hora": "11:00",
+    "motivo": "Limpieza dental",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 39,
+    "ci_paciente": "5678901",
+    "id_doctor": 1,
+    "fecha": "2026-12-11",
+    "hora": "13:30",
+    "motivo": "Evaluación de ortodoncia",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 40,
+    "ci_paciente": "4567812",
+    "id_doctor": 1,
+    "fecha": "2026-12-12",
+    "hora": "09:00",
+    "motivo": "Ajuste de ortodoncia",
+    "estado": "Cancelada"
+  },
+  {
+    "id": 41,
+    "ci_paciente": "8123456",
+    "id_doctor": 5,
+    "fecha": "2026-12-12",
+    "hora": "17:30",
+    "motivo": "Control infantil",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 42,
+    "ci_paciente": "7345120",
+    "id_doctor": 1,
+    "fecha": "2026-12-12",
+    "hora": "13:00",
+    "motivo": "Ajuste de ortodoncia",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 43,
+    "ci_paciente": "3456789",
+    "id_doctor": 5,
+    "fecha": "2026-12-14",
+    "hora": "18:30",
+    "motivo": "Caries en niño",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 44,
+    "ci_paciente": "8901234",
+    "id_doctor": 1,
+    "fecha": "2026-12-14",
+    "hora": "11:30",
+    "motivo": "Evaluación de ortodoncia",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 45,
+    "ci_paciente": "6123987",
+    "id_doctor": 3,
+    "fecha": "2026-12-14",
+    "hora": "10:30",
+    "motivo": "Caries",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 46,
+    "ci_paciente": "6123987",
+    "id_doctor": 4,
+    "fecha": "2026-12-15",
+    "hora": "10:30",
+    "motivo": "Sangrado de encías",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 47,
+    "ci_paciente": "8123456",
+    "id_doctor": 5,
+    "fecha": "2026-12-15",
+    "hora": "15:00",
+    "motivo": "Caries en niño",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 48,
+    "ci_paciente": "6543210",
+    "id_doctor": 4,
+    "fecha": "2026-12-15",
+    "hora": "10:00",
+    "motivo": "Limpieza profunda",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 49,
+    "ci_paciente": "5678901",
+    "id_doctor": 4,
+    "fecha": "2026-12-16",
+    "hora": "10:30",
+    "motivo": "Limpieza profunda",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 50,
+    "ci_paciente": "7890123",
+    "id_doctor": 4,
+    "fecha": "2026-12-16",
+    "hora": "11:00",
+    "motivo": "Sangrado de encías",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 51,
+    "ci_paciente": "7345120",
+    "id_doctor": 3,
+    "fecha": "2026-12-16",
+    "hora": "08:00",
+    "motivo": "Revisión general",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 52,
+    "ci_paciente": "8765432",
+    "id_doctor": 2,
+    "fecha": "2026-12-17",
+    "hora": "19:30",
+    "motivo": "Endodoncia segunda sesión",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 53,
+    "ci_paciente": "9012345",
+    "id_doctor": 3,
+    "fecha": "2026-12-17",
+    "hora": "15:00",
+    "motivo": "Sensibilidad dental",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 54,
+    "ci_paciente": "8123456",
+    "id_doctor": 5,
+    "fecha": "2026-12-17",
+    "hora": "15:30",
+    "motivo": "Caries en niño",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 55,
+    "ci_paciente": "7890123",
+    "id_doctor": 2,
+    "fecha": "2026-12-18",
+    "hora": "15:00",
+    "motivo": "Control de endodoncia",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 56,
+    "ci_paciente": "9012345",
+    "id_doctor": 2,
+    "fecha": "2026-12-18",
+    "hora": "19:30",
+    "motivo": "Dolor de muela",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 57,
+    "ci_paciente": "7890123",
+    "id_doctor": 4,
+    "fecha": "2026-12-18",
+    "hora": "10:00",
+    "motivo": "Limpieza profunda",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 58,
+    "ci_paciente": "6543210",
+    "id_doctor": 1,
+    "fecha": "2026-12-19",
+    "hora": "11:30",
+    "motivo": "Ajuste de ortodoncia",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 59,
+    "ci_paciente": "7890123",
+    "id_doctor": 3,
+    "fecha": "2026-12-19",
+    "hora": "11:00",
+    "motivo": "Sensibilidad dental",
+    "estado": "Pendiente"
+  },
+  {
+    "id": 60,
+    "ci_paciente": "8765432",
+    "id_doctor": 1,
+    "fecha": "2026-12-19",
+    "hora": "15:00",
+    "motivo": "Control de brackets",
+    "estado": "Pendiente"
+  }
+]

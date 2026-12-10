@@ -1,0 +1,167 @@
+[
+  {
+    "ci": "8765432",
+    "nombres": "Ana María",
+    "apellidos": "Pérez Rojas",
+    "edad": 25,
+    "sexo": "F",
+    "telefono": "71234567",
+    "alergias": "Penicilina",
+    "fecha_registro": "2026-12-02",
+    "activo": true
+  },
+  {
+    "ci": "6543210",
+    "nombres": "Luis",
+    "apellidos": "Mamani Quispe",
+    "edad": 41,
+    "sexo": "M",
+    "telefono": "60987654",
+    "alergias": "Ninguna",
+    "fecha_registro": "2026-12-02",
+    "activo": true
+  },
+  {
+    "ci": "7345120",
+    "nombres": "Rosa",
+    "apellidos": "Gómez Paz",
+    "edad": 31,
+    "sexo": "F",
+    "telefono": "61234567",
+    "alergias": "Látex",
+    "fecha_registro": "2026-11-15",
+    "activo": true
+  },
+  {
+    "ci": "9012345",
+    "nombres": "Jorge",
+    "apellidos": "Choque Vargas",
+    "edad": 52,
+    "sexo": "M",
+    "telefono": "72345678",
+    "alergias": "Ninguna",
+    "fecha_registro": "2026-11-16",
+    "activo": true
+  },
+  {
+    "ci": "5678901",
+    "nombres": "Valeria",
+    "apellidos": "Quiroga Siles",
+    "edad": 19,
+    "sexo": "F",
+    "telefono": "73456789",
+    "alergias": "Ibuprofeno",
+    "fecha_registro": "2026-11-18",
+    "activo": true
+  },
+  {
+    "ci": "4567812",
+    "nombres": "Marco",
+    "apellidos": "Antezana Rocha",
+    "edad": 36,
+    "sexo": "M",
+    "telefono": "64567890",
+    "alergias": "Ninguna",
+    "fecha_registro": "2026-11-20",
+    "activo": true
+  },
+  {
+    "ci": "8123456",
+    "nombres": "Camila",
+    "apellidos": "Torrico Mendoza",
+    "edad": 8,
+    "sexo": "F",
+    "telefono": "75678901",
+    "alergias": "Ninguna",
+    "fecha_registro": "2026-11-21",
+    "activo": true
+  },
+  {
+    "ci": "6789012",
+    "nombres": "Fernando",
+    "apellidos": "Rojas Claure",
+    "edad": 64,
+    "sexo": "M",
+    "telefono": "66789012",
+    "alergias": "Aspirina",
+    "fecha_registro": "2026-11-22",
+    "activo": true
+  },
+  {
+    "ci": "7890123",
+    "nombres": "Lucía",
+    "apellidos": "Mercado Arce",
+    "edad": 27,
+    "sexo": "F",
+    "telefono": "77890123",
+    "alergias": "Ninguna",
+    "fecha_registro": "2026-11-25",
+    "activo": true
+  },
+  {
+    "ci": "5432109",
+    "nombres": "Diego",
+    "apellidos": "Villarroel Soto",
+    "edad": 45,
+    "sexo": "M",
+    "telefono": "68901234",
+    "alergias": "Penicilina",
+    "fecha_registro": "2026-11-26",
+    "activo": true
+  },
+  {
+    "ci": "9876543",
+    "nombres": "Patricia",
+    "apellidos": "Salazar Nina",
+    "edad": 38,
+    "sexo": "F",
+    "telefono": "79012345",
+    "alergias": "Ninguna",
+    "fecha_registro": "2026-11-28",
+    "activo": true
+  },
+  {
+    "ci": "3456789",
+    "nombres": "Andrés",
+    "apellidos": "Copa Fernández",
+    "edad": 12,
+    "sexo": "M",
+    "telefono": "60123456",
+    "alergias": "Ninguna",
+    "fecha_registro": "2026-11-30",
+    "activo": true
+  },
+  {
+    "ci": "8901234",
+    "nombres": "Gabriela",
+    "apellidos": "Ugarte Lima",
+    "edad": 29,
+    "sexo": "F",
+    "telefono": "71122334",
+    "alergias": "Látex",
+    "fecha_registro": "2026-12-01",
+    "activo": true
+  },
+  {
+    "ci": "2345678",
+    "nombres": "Ricardo",
+    "apellidos": "Montaño Flores",
+    "edad": 57,
+    "sexo": "M",
+    "telefono": "62233445",
+    "alergias": "Ninguna",
+    "fecha_registro": "2026-12-03",
+    "activo": false
+  },
+  {
+    "ci": "6123987",
+    "nombres": "Sofía",
+    "apellidos": "Herrera Castro",
+    "edad": 33,
+    "sexo": "F",
+    "telefono": "73344556",
+    "alergias": "Ninguna",
+    "fecha_registro": "2026-12-04",
+    "activo": true
+  }
+]

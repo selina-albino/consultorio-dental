@@ -1,0 +1,68 @@
+[
+  {
+    "id": 1,
+    "nombres": "Carlos",
+    "apellidos": "Vargas López",
+    "especialidad": "Ortodoncia",
+    "matricula": "MP-1234",
+    "telefono": "76543210",
+    "hora_inicio": 8,
+    "hora_fin": 16,
+    "activo": true
+  },
+  {
+    "id": 2,
+    "nombres": "Daniela",
+    "apellidos": "Flores Soria",
+    "especialidad": "Endodoncia",
+    "matricula": "MP-5678",
+    "telefono": "72223344",
+    "hora_inicio": 14,
+    "hora_fin": 20,
+    "activo": true
+  },
+  {
+    "id": 3,
+    "nombres": "Mariela",
+    "apellidos": "Rojas Vargas",
+    "especialidad": "General",
+    "matricula": "MP-2468",
+    "telefono": "70011223",
+    "hora_inicio": 8,
+    "hora_fin": 16,
+    "activo": true
+  },
+  {
+    "id": 4,
+    "nombres": "Hugo",
+    "apellidos": "Zambrana Paz",
+    "especialidad": "Periodoncia",
+    "matricula": "MP-1357",
+    "telefono": "65544332",
+    "hora_inicio": 9,
+    "hora_fin": 13,
+    "activo": true
+  },
+  {
+    "id": 5,
+    "nombres": "Elena",
+    "apellidos": "Céspedes Ríos",
+    "especialidad": "Odontopediatría",
+    "matricula": "MP-9753",
+    "telefono": "74455667",
+    "hora_inicio": 15,
+    "hora_fin": 19,
+    "activo": true
+  },
+  {
+    "id": 6,
+    "nombres": "Raúl",
+    "apellidos": "Guzmán Terán",
+    "especialidad": "Cirugía",
+    "matricula": "MP-8642",
+    "telefono": "67788990",
+    "hora_inicio": 10,
+    "hora_fin": 14,
+    "activo": false
+  }
+]
