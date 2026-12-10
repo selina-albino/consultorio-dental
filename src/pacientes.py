@@ -3,20 +3,20 @@ Módulo Pacientes
 Registrar, listar, buscar por CI, editar y dar de baja pacientes.
 """
 
-import json
 import tkinter as tk
 from tkinter import ttk, messagebox
 from datetime import date
 from pathlib import Path
 
 import validaciones as v
+from base import Entidad, GestorJSON
 
 ARCHIVO = Path(__file__).resolve().parent.parent / "datos" / "pacientes.json"
 COLOR_TITULO = "#1F6F8B"   
 
 
-class Paciente:
-    """Un paciente. Si algún dato es inválido, el objeto no se crea."""
+class Paciente(Entidad):
+    """Un paciente. Hereda de Entidad. Si algún dato es inválido, el objeto no se crea."""
 
     def __init__(self, ci, nombres, apellidos, edad, sexo, telefono,
                  alergias="Ninguna", fecha_registro=None, activo=True):
@@ -49,24 +49,18 @@ class Paciente:
     def nombre_completo(self):
         return self.nombres + " " + self.apellidos
 
-    def to_dict(self):
-        # vars() devuelve los atributos del objeto como diccionario
-        return dict(vars(self))
+    # to_dict() se hereda de Entidad
 
 
-class GestorPacientes:
-    """Administra la lista de pacientes y el archivo JSON."""
+class GestorPacientes(GestorJSON[Paciente]):
+    """Administra los pacientes. Hereda de GestorJSON la lectura y el guardado del archivo."""
 
     def __init__(self):
-        self.pacientes = []
-        if ARCHIVO.exists():
-            with open(ARCHIVO, encoding="utf-8") as f:
-                for datos in json.load(f):
-                    self.pacientes.append(Paciente(**datos))
+        super().__init__(ARCHIVO, Paciente)
 
-    def guardar(self):
-        with open(ARCHIVO, "w", encoding="utf-8") as f:
-            json.dump([p.to_dict() for p in self.pacientes], f, ensure_ascii=False, indent=2)
+    @property
+    def pacientes(self):
+        return self.registros
 
     def buscar(self, ci):
         for p in self.pacientes:

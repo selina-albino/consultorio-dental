@@ -15,6 +15,7 @@ from datetime import date, datetime
 from pathlib import Path
 
 import validaciones as v
+from base import Entidad, GestorJSON
 from pacientes import GestorPacientes
 
 CARPETA_DATOS = Path(__file__).resolve().parent.parent / "datos"
@@ -25,8 +26,8 @@ COLOR_TITULO = "#1F6F8B"
 DIAS = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"]
 
 
-class Cita:
-    """Una cita entre un paciente y un doctor."""
+class Cita(Entidad):
+    """Una cita entre un paciente y un doctor. Hereda de Entidad."""
 
     def __init__(self, id, ci_paciente, id_doctor, fecha, hora, motivo, estado="Pendiente"):
         self.id = int(id)
@@ -35,8 +36,19 @@ class Cita:
         self.fecha = str(fecha).strip()
         self.hora = str(hora).strip()
         self.motivo = str(motivo).strip()
-        self.estado = estado
+        self._estado = estado     # atributo protegido: se cambia solo con la propiedad estado
         self.validar()
+
+    @property
+    def estado(self):
+        return self._estado
+
+    @estado.setter
+    def estado(self, nuevo):
+        """Encapsulamiento: no deja poner un estado que no existe."""
+        if not v.validar_estado_cita(nuevo):
+            raise ValueError("Estado: Pendiente, Atendida o Cancelada.")
+        self._estado = nuevo
 
     def validar(self):
         """Valida el formato. Las reglas de agenda (fecha futura, horario libre)
@@ -47,32 +59,31 @@ class Cita:
             raise ValueError("Estado: Pendiente, Atendida o Cancelada.")
 
     def to_dict(self):
-        return dict(vars(self))
+        """Redefine el to_dict() de Entidad para guardar "estado" y no "_estado"."""
+        datos = dict(vars(self))
+        datos["estado"] = datos.pop("_estado")
+        return datos
 
 
-class GestorCitas:
-    """Administra la lista de citas y el archivo JSON."""
+class GestorCitas(GestorJSON[Cita]):
+    """Administra las citas. Hereda de GestorJSON la lectura y el guardado del archivo."""
 
     def __init__(self):
-        self.recargar()
+        super().__init__(ARCHIVO, Cita)
+
+    @property
+    def citas(self):
+        return self.registros
 
     def recargar(self):
-        """Vuelve a leer los JSON. Se llama antes de cada cambio para no pisar
-        lo que otra ventana (por ejemplo Historial) guardó mientras esta estaba abierta."""
-        self.citas = []
-        if ARCHIVO.exists():
-            with open(ARCHIVO, encoding="utf-8") as f:
-                for datos in json.load(f):
-                    self.citas.append(Cita(**datos))
+        """Redefine recargar(): además de las citas, vuelve a leer pacientes y doctores.
+        Se llama antes de cada cambio para no pisar lo que otra ventana guardó."""
+        super().recargar()
         self.pacientes = GestorPacientes()
         self.doctores = []
         if ARCHIVO_DOCTORES.exists():
             with open(ARCHIVO_DOCTORES, encoding="utf-8") as f:
                 self.doctores = json.load(f)
-
-    def guardar(self):
-        with open(ARCHIVO, "w", encoding="utf-8") as f:
-            json.dump([c.to_dict() for c in self.citas], f, ensure_ascii=False, indent=2)
 
     # ---------- Consultas ----------
 
@@ -140,7 +151,7 @@ class GestorCitas:
             raise ValueError("Ese horario no está disponible para el doctor.")
         if self.paciente_ocupado(ci, fecha, hora):
             raise ValueError("El paciente ya tiene otra cita a esa hora.")
-        nuevo_id = max((c.id for c in self.citas), default=0) + 1
+        nuevo_id = self.siguiente_id()
         cita = Cita(nuevo_id, ci, id_doctor, fecha, hora, motivo)
         self.citas.append(cita)
         self.guardar()
